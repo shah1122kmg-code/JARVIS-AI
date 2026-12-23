@@ -160,7 +160,7 @@ class WakeWordService : Service(), RecognitionListener, TextToSpeech.OnInitListe
 
     private fun executeCommand(raw: String) {
         val q = raw.lowercase(Locale.ROOT).trim()
-        val number = Regex("""\\+?[0-9][0-9\\s-]{6,}""").find(q)?.value?.replace(Regex("\\s|-"), "")
+        val number = Regex("""\+?[0-9][0-9\s-]{6,}""").find(q)?.value?.replace(Regex("\\s|-"), "")
         val reply = try {
             when {
                 ("call" in q || "phone karo" in q || "call karo" in q) && number != null ->
